@@ -2,6 +2,11 @@
 
 Shipped work only, newest first (rules: CLAUDE.md, "Feature backlog, built list and ideas").
 
+## 2026-12-22
+
+### Internal
+- Saving the backlog, ideas and reports no longer uses up one of Vercel's 100 deployments a day (backlogkit BL-74, v1.1.1)
+
 ## 2026-11-24
 ### Internal
 - docs: new "Blocked" rule in CLAUDE.md: a Blocked line that only waits for other items unblocks itself at the next build; a question needs a "?" and still waits for the owner
