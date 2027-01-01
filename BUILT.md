@@ -4,7 +4,7 @@ Shipped work only, newest first (rules: CLAUDE.md, "Feature backlog, built list 
 
 ## 2027-01-01
 
-- HT-4 — Smaller screens and split screen (v1.2.0)
+- HT-4 — Smaller screens and split screen (v1.2.1)
   "Add a timer" now sits beside the clock, so the whole page fits your smaller monitor and half of your big screen without scrolling; in half of the small screen and on phones it is one column with bigger buttons.
 
 ## 2026-12-23

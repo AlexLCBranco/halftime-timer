@@ -541,11 +541,11 @@
     /* same bar, but the 40 px around it drag it too */
     .slot .slider { height: 40px; border-color: transparent; padding: 11px 10px; margin: -8px 0; background-clip: content-box; }
     .slot .timer-desc { position: relative; }
-    .slot .timer-desc::after { content: ''; position: absolute; inset: -12px 0; }
+    .slot .timer-desc::after { content: ''; position: absolute; inset: -14px 0; }
     /* no free corner here: the version goes under the page, at the right, instead of over it */
     body { display: flex; flex-direction: column; }
     .page { flex: 1 0 auto; width: 100%; padding-bottom: 0; }
-    .site-version { position: static; align-self: flex-end; min-width: 40px; padding: 13px 16px; text-align: right; }
+    .site-version { position: static; align-self: flex-end; min-width: 40px; min-height: 40px; padding: 13px 16px; text-align: right; }
   }
 </style>
 </head>

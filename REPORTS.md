@@ -4,7 +4,7 @@ Newest first.
 
 ## 2027-01-01 — Batch A: HT-4
 
-Built: HT-4 — Smaller screens and split screen (v1.2.0), by calendarkit's docs/NARROW.md (CK-201 shipped in calendarkit v1.235.0). The app has one page. The site is open to everyone, so it was also walked from 360 to 2560 px.
+Built: HT-4 — Smaller screens and split screen (v1.2.1), by calendarkit's docs/NARROW.md (CK-201 shipped in calendarkit v1.235.0). The app has one page. The site is open to everyone, so it was also walked from 360 to 2560 px.
 What each width drops:
 - 1280 x 890 (small monitor): nothing. "Add a timer" moved from under the clock to beside it, so nothing needs scrolling (before, the form was cut off at the bottom).
 - 960 (half of the big screen): nothing, same two columns, no scrolling.
@@ -15,6 +15,7 @@ What each width drops:
 Pictures: reports/ht-4/1280.png (1280 x 890), 960.png, 640.png, 1900.png, 360.png.
 Blocked: none. Ideas added: none.
 Tests: e2e/screens.spec.js opens 9 screens of the app (long names, a running timer, an ended link, the open menus, the clock popped out …) at 14 widths and 4 heights, and fails on sideways scroll, cut text, text or controls over each other, or a control that can't be reached; it fails on the old page.
+Went wrong: v1.2.0 went live and then failed the check on GitHub: with its letters the version under the page was 39 px to tap, not 40. Fixed in v1.2.1, with a second full check and push.
 Your call: the two columns also changed the big window. The bar under the clock stops a little short of its ends in wide windows; it did that before and was left alone.
 Test by hand: only the look (see the pictures).
 
