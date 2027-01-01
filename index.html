@@ -204,6 +204,12 @@
     flex-direction: column;
     gap: 20px;
   }
+  .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  /* HT-4: room for two columns (from half of a big screen up): the clock, and "Add a timer" beside it */
+  @media (min-width: 920px) {
+    .page { max-width: 828px; display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    .page > .fk-prows, .page > .hint { grid-column: 1 / -1; }
+  }
   .slot {
     height: 360px;
     border-radius: 12px;
@@ -505,20 +511,41 @@
   }
   .fk-chip-del:hover { color: var(--alarm) !important; background: var(--fk-surface-2); }
 
-  /* ---------- narrow windows (phones): the place still visible, nothing in a hamburger ---------- */
-  @media (max-width: 700px) {
-    .fk-header { --fk-header-h: 99px; gap: 4px; }
+  /* ---------- narrow windows (half a small screen, phones): the place still visible, nothing in a hamburger.
+     HT-4 (calendarkit's docs/NARROW.md): under 760 px everything tapped is at least 40 px each way ---------- */
+  @media (max-width: 759.98px) {
+    .fk-header { --fk-header-h: 103px; gap: 4px; }
     /* the list of timers opens under the whole row, so a long name never runs off the screen */
-    .fk-head-row { gap: 6px; position: relative; }
+    .fk-head-row { gap: 6px; height: 42px; position: relative; }
+    .fk-hist { height: 42px; }
+    .fk-hist-btn { width: 40px; }
+    .fk-hist-btn + .fk-hist-btn { width: 41px; }
     .fk-crumb { position: static; }
-    .fk-where { height: 52px; gap: 0; }
+    .fk-crumb:first-child { flex: none; }
+    .fk-where { height: 50px; gap: 0; }
     .fk-where-tab { flex: 0 1 96px; flex-direction: column; justify-content: center; gap: 2px; padding: 0 2px; font-size: 11px; }
     /* the breadcrumb's last two parts */
     .fk-crumb:not(:nth-last-child(-n + 2)) { display: none; }
     .fk-crumb:nth-last-child(2) .fk-crumb-sep { display: none; }
-    .fk-crumb-btn { max-width: 170px; font-size: 14px; }
-    .fk-go-btn { min-width: 0; width: 32px; padding: 0; justify-content: center; }
+    .fk-crumb-btn { max-width: 170px; min-height: 40px; font-size: 14px; }
+    /* a finger has no hover, so the list of timers says every name in full */
+    .fk-crumb-item { min-height: 40px; white-space: normal; overflow-wrap: anywhere; }
+    .fk-go-btn { min-width: 0; width: 40px; height: 40px; padding: 0; justify-content: center; }
     .fk-go-text, .fk-go-kbd { display: none; }
+    .fk-go-item { min-height: 40px; align-items: center; overflow-wrap: anywhere; }
+    .fk-go-item .fk-muted { flex: none; }
+    .fk-prow-label { line-height: 40px; }
+    .fk-chip-btn { height: 40px; border-radius: 20px; }
+    .fk-chip-del { width: 40px; height: 40px; }
+    .action, .card input { min-height: 40px; }
+    /* same bar, but the 40 px around it drag it too */
+    .slot .slider { height: 40px; border-color: transparent; padding: 11px 10px; margin: -8px 0; background-clip: content-box; }
+    .slot .timer-desc { position: relative; }
+    .slot .timer-desc::after { content: ''; position: absolute; inset: -12px 0; }
+    /* no free corner here: the version goes under the page, at the right, instead of over it */
+    body { display: flex; flex-direction: column; }
+    .page { flex: 1 0 auto; width: 100%; padding-bottom: 0; }
+    .site-version { position: static; align-self: flex-end; min-width: 40px; padding: 13px 16px; text-align: right; }
   }
 </style>
 </head>
@@ -561,6 +588,7 @@
       <div id="timerList" class="fk-chips" role="group" aria-label="Timers" data-testid="what-chips"></div>
     </div>
   </div>
+  <div class="col">
   <div id="slot" class="slot">
     <div id="timer" class="timer">
      <div class="face">
@@ -588,6 +616,7 @@
 
   <button id="popBtn" class="action primary">Pop out (floating window)</button>
   <p id="popHint" class="hint">Opens a small window that stays on top of everything. Drag it and resize it however you like.</p>
+  </div>
 
   <section class="card">
     <h2>Add a timer</h2>
@@ -620,7 +649,10 @@
   {
     const v = $('siteVersion'), t = Date.parse(v.dataset.built);
     const when = Number.isNaN(t) ? '' : ', built ' + new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+    const short = v.textContent;
     v.title = `Version ${v.dataset.version} · commit ${v.dataset.commit}${when}`;
+    // a finger has no hover: a tap shows the same words, a second tap puts the number back
+    v.addEventListener('click', e => { if (e.pointerType === 'touch') v.textContent = v.textContent === short ? v.title : short; });
   }
   const timerEl = $('timer'), slot = $('slot'), digits = $('digits'), label = $('label');
   const timeEl = $('time'), endsEl = $('ends');
